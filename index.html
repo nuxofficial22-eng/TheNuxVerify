@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>─ NuxVerify ⎙</title>
+
+<style>
+:root{
+--glass:rgba(255,255,255,.08);
+--border:rgba(255,255,255,.14);
+--accent:#ef4444; /* merah */
+--radius:28px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+body{
+min-height:100vh;
+background:url("https://risrfgvolfxuavpsmfjn.supabase.co/storage/v1/object/public/uploads/1771341671449-55emr0tr.jpg") center center / cover no-repeat fixed;
+color:#fff;
+overflow:hidden;
+}
+
+/* LOADING */
+#loading{
+position:fixed;inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:#020617;
+z-index:9999
+}
+.loader{
+width:46px;height:46px;
+border:3px solid #ffffff14;
+border-top:3px solid var(--accent);
+border-radius:50%;
+animation:spin 1s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loading span{
+margin-top:14px;
+font-size:11px;
+letter-spacing:4px;
+opacity:.6
+}
+
+.loading-text{
+  margin-top:14px;
+  font-size:11px;
+  letter-spacing:4px;
+  opacity:.6;
+  animation:fade 1.8s ease-in-out infinite;
+}
+
+.dots::after{
+  content:"";
+  animation:dots 1.5s steps(4,end) infinite;
+}
+
+@keyframes dots{
+  0%{content:""}
+  25%{content:"."}
+  50%{content:".."}
+  75%{content:"..."}
+  100%{content:""}
+}
+
+@keyframes fade{
+  0%,100%{opacity:.3}
+  50%{opacity:1}
+}
+
+/* PAGE */
+.page{
+display:none;
+min-height:100vh;
+padding:20px;
+display:flex;
+justify-content:center;
+align-items:center
+}
+.card{
+width:100%;
+max-width:420px;
+background:var(--glass);
+backdrop-filter:blur(30px);
+border:1px solid var(--border);
+border-radius:var(--radius);
+padding:26px;
+box-shadow:
+0 40px 120px rgba(0,0,0,.75),
+inset 0 1px 0 rgba(255,255,255,.05);
+animation:fadeUp .5s ease
+}
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:none}
+}
+
+/* TEXT */
+.title{
+text-align:center;
+font-size:22px;
+font-weight:700;
+letter-spacing:.4px;
+margin-bottom:6px
+}
+.sub{
+text-align:center;
+font-size:13px;
+opacity:.65;
+margin-bottom:22px
+}
+
+/* HERO */
+.hero{
+width:100%;
+border-radius:22px;
+margin-bottom:22px;
+box-shadow:0 20px 60px rgba(0,0,0,.6)
+}
+
+/* BUTTON */
+.btn{
+position:relative;
+overflow:hidden;
+width:100%;
+border:none;
+border-radius:20px;
+padding:14px;
+font-weight:600;
+letter-spacing:.3px;
+background:rgba(255,255,255,.06);
+color:#fff;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+transition:.25s;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.05)
+}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn:active{transform:scale(.96)}
+
+.btn{
+position:relative;
+overflow:hidden;
+width:100%;
+border-radius:20px;
+padding:14px;
+font-weight:600;
+letter-spacing:.3px;
+background:rgba(255,255,255,.05); /* sama seperti product */
+border:1px solid var(--border);     /* sama seperti product */
+color:#fff;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+transition:.25s;
+box-shadow:none;
+}
+
+.btn:hover{
+background:rgba(255,255,255,.08);
+transform:translateY(-2px);
+}
+
+.btn:active{
+transform:scale(.97);
+}
+
+/* RIPPLE */
+.ripple{
+position:absolute;
+border-radius:50%;
+transform:scale(0);
+animation:ripple .6s linear;
+background:rgba(255,255,255,.4)
+}
+@keyframes ripple{
+to{transform:scale(4);opacity:0}
+}
+
+.btn svg{
+width:20px;
+height:20px;
+stroke:#fff;
+stroke-width:1.8;
+fill:none;
+}
+
+/* PRODUCT */
+.product{
+padding:16px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+border:1px solid var(--border);
+margin-bottom:14px;
+transition:.25s
+}
+.product:hover{
+background:rgba(255,255,255,.08);
+transform:translateY(-2px)
+}
+.product h4{font-size:15px;font-weight:600}
+.product small{opacity:.6}
+
+/* PAYMENT */
+.payment{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+border:1px solid var(--border);
+margin-bottom:12px;
+position:relative
+}
+.copy{
+width:38px;height:38px;
+border:none;border-radius:14px;
+background:rgba(255,255,255,.1);
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center
+}
+.copy svg{width:18px;height:18px}
+.copied{
+position:absolute;
+bottom:-18px;right:12px;
+background:#020617;
+font-size:11px;
+padding:4px 10px;
+border-radius:999px;
+opacity:0;
+transform:translateY(6px);
+transition:.3s
+}
+.copied.show{
+opacity:1;
+transform:none
+}
+
+/* ZOOM */
+#zoom{
+position:fixed;inset:0;
+background:rgba(0,0,0,.95);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999
+}
+#zoom img{
+max-width:90%;
+border-radius:28px;
+animation:zoomIn .35s ease
+}
+@keyframes zoomIn{
+from{opacity:0;transform:scale(.9)}
+to{opacity:1;transform:none}
+}
+
+.space{height:14px}
+</style>
+</head>
+
+<body oncontextmenu="return false">
+
+<div id="loading">
+  <div class="loader"></div>
+<span class="loading-text">
+  Loading<span class="dots"></span>
+</span>
+</div>
+
+<!-- HOME -->
+<div class="page" id="home">
+<div class="card">
+
+<div class="title">─ NuxVerify ⎙</div>
+<div class="sub"></div>
+
+<video class="hero" autoplay loop muted playsinline>
+  <source src="https://risrfgvolfxuavpsmfjn.supabase.co/storage/v1/object/public/uploads/1771341044619-8p09dpwh.mp4" type="video/mp4">
+</video>
+
+<button class="btn primary" onclick="window.location.href='https://allpay.nuxverify.my.id'">
+<svg viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444" />
+<stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="5" width="19" height="14" rx="3" fill="url(#cardGrad)" opacity="0.15"/>
+  <rect x="2.5" y="5" width="19" height="14" rx="3" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+  <line x1="3" y1="9" x2="21" y2="9" stroke="#ffffff" stroke-width="1.5" opacity="0.6"/>
+  <rect x="6" y="13" width="5" height="2" rx="1" fill="#ffffff" opacity="0.8"/>
+  <rect x="13" y="13" width="4" height="2" rx="1" fill="#ffffff" opacity="0.4"/>
+</svg>
+Website Payment
+</button>
+
+<div class="space"></div>
+
+<button class="btn" onclick="openPage('produk')">
+<svg viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="cartGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+<stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <path d="M3 5h2l2.5 10h10l2-7H6.5"
+        stroke="#ffffff"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"/>
+  <circle cx="10" cy="19" r="1.8" fill="url(#cartGrad)"/>
+  <circle cx="17" cy="19" r="1.8" fill="url(#cartGrad)"/>
+</svg>
+Product
+</button>
+
+<div class="space"></div>
+
+<button class="btn whatsapp" onclick="window.location.href='https://whatsapp.com/channel/0029Vb6hL9pGufJ38JTojQ3e'">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Screen -->
+  <rect x="3" y="5" width="18" height="12" rx="2"/>
+  
+  <!-- Stand -->
+  <path d="M8 21h8"/>
+  <path d="M12 17v4"/>
+</svg>
+Channel
+</button>
+
+</div>
+</div>
+
+<!-- PRODUK -->
+<div class="page" id="produk">
+<div class="card">
+
+<div class="title">Product NuxVerify</div>
+
+<div class="product">
+<h4>Jasa deploy website</h4>
+<small>Jasa deploy website cepat, aman, dan siap online tanpa ribet.
+Kami bantu setup hosting, domain, dan konfigurasi hingga website dapat diakses dengan lancar.</small>
+</div>
+
+<div class="product">
+<h4>Pterodactyl Panel</h4>
+<small>Panel run bot berkualitas tinggi dengan performa stabil dan cepat.
+Siap digunakan 24/7, aman, dan mudah dikelola sesuai kebutuhan Anda.</small>
+</div>
+
+<div class="product">
+<h4>Reseller Panel</h4>
+<small>Masuk grup via Telegram dan buat panel sepuasnya.
+Akses mudah, proses cepat, dan siap digunakan kapan saja.</small>
+</div>
+
+<div class="product">
+<h4>Admin Panel</h4>
+<small>Masuk grup via Telegram dan dapatkan akun admin panel siap pakai.
+Akses penuh untuk kelola panel dengan mudah, cepat, dan praktis.</small>
+</div>
+
+<button class="btn" onclick="openPage('home')">Kembali</button>
+
+
+
+</div>
+</div>
+
+<!-- ZOOM -->
+<div id="zoom" onclick="closeZoom()">
+<img src="https://img1.pixhost.to/images/10526/665966488_spidernux.jpg">
+</div>
+
+<script>
+const pages=document.querySelectorAll(".page");
+
+setTimeout(()=>{
+loading.style.display="none";
+openPage("home")
+},1200);
+
+function openPage(id){
+pages.forEach(p=>p.style.display="none");
+document.getElementById(id).style.display="flex";
+}
+
+function copyText(id,btn){
+navigator.clipboard.writeText(document.getElementById(id).innerText);
+const c=btn.parentElement.querySelector(".copied");
+c.classList.add("show");
+setTimeout(()=>c.classList.remove("show"),1200);
+}
+
+function openZoom(){zoom.style.display="flex"}
+function closeZoom(){zoom.style.display="none"}
+
+/* RIPPLE EFFECT */
+document.querySelectorAll(".btn").forEach(btn=>{
+btn.addEventListener("click",function(e){
+const circle=document.createElement("span");
+circle.classList.add("ripple");
+const size=Math.max(btn.clientWidth,btn.clientHeight);
+circle.style.width=circle.style.height=size+"px";
+circle.style.left=e.offsetX-size/2+"px";
+circle.style.top=e.offsetY-size/2+"px";
+btn.appendChild(circle);
+setTimeout(()=>circle.remove(),600);
+});
+});
+</script>
+
+</body>
+</html>
